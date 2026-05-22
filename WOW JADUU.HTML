@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARVEL REGEDIT</title>
+    <style>
+        :root {
+            --bg-dark: #070b11;
+            --panel-bg: #0d1520;
+            --input-bg: #090e16;
+            --border-color: #1a2638;
+            --text-main: #f1f5f9;
+            --text-muted: #475569;
+            
+            /* Core Theme Neon Palettes */
+            --cyan-glow: #0ea5e9;
+            --purple-glow: #6366f1;
+            --green-glow: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-image: 
+                linear-gradient(rgba(26, 38, 56, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 38, 56, 0.2) 1px, transparent 1px);
+            background-size: 25px 25px;
+        }
+
+        /* App Top Bar Frame */
+        .window-header {
+            background-color: #04070d;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #111b27;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .window-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--green-glow);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--green-glow);
+        }
+
+        .window-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .close-btn {
+            color: #ef4444;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Workspace Grid Container */
+        .main-container {
+            max-width: 1240px;
+            margin: auto;
+            width: 100%;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .app-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 45px;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .flex-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Panel Modules Styling */
+        .panel-card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            width: 350px;
+            padding: 26px;
+            text-align: left;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .panel-card.cyan-theme { box-shadow: inset 0 0 20px rgba(14, 165, 233, 0.03); }
+        .panel-card.purple-theme { box-shadow: inset 0 0 20px rgba(99, 102, 241, 0.03); }
+        .panel-card.green-theme { box-shadow: inset 0 0 20px rgba(16, 185, 129, 0.03); }
+
+        .panel-header {
+            font-size: 17px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #1e2e45;
+        }
+
+        .cyan-theme .panel-header { color: #38bdf8; }
+        .purple-theme .panel-header { color: #818cf8; }
+        .green-theme .panel-header { color: #34d399; }
+
+        /* Form Inputs Layout */
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-label {
+            font-size: 11px;
+            color: #475569;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-field {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid #1e2e45;
+            border-radius: 6px;
+            padding: 12px 14px;
+            color: #f8fafc;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: #334e68;
+        }
+
+        /* Module Action Buttons */
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            color: white;
+            margin-top: 6px;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: filter 0.2s;
+        }
+
+        .action-btn:hover { filter: brightness(1.15); }
+        .action-btn:active { filter: brightness(0.9); }
+
+        .cyan-btn-style { background: linear-gradient(135deg, #0284c7, #0ea5e9); box-shadow: 0 4px 14px rgba(14, 165, 233, 0.2); }
+        .purple-btn-style { background: linear-gradient(135deg, #4f46e5, #6366f1); box-shadow: 0 4px 14px rgba(99, 102, 241, 0.2); }
+        .green-btn-style { background: linear-gradient(135deg, #059669, #10b981); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2); }
+
+        /* Output Box Layout */
+        .result-container {
+            background-color: #060a0f;
+            border: 1px solid #131d29;
+            border-radius: 6px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .result-label {
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .result-value {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 15px;
+            font-weight: 700;
+            margin-left: 8px;
+            margin-right: auto;
+        }
+
+        .cyan-theme .result-value { color: #38bdf8; }
+        .purple-theme .result-value { color: #818cf8; }
+        .green-theme .result-value { color: #34d399; }
+
+        .copy-btn {
+            background-color: #1e293b;
+            color: #94a3b8;
+            border: none;
+            padding: 6px 14px;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .copy-btn:hover {
+            background-color: #334155;
+            color: #ffffff;
+        }
+
+        .flow-arrow {
+            color: #1e2e45;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* Branding Footer Base */
+        .footer-bar {
+            background-color: #04070d;
+            padding: 14px 24px;
+            font-size: 11px;
+            color: #334155;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-top: 1px solid #111b27;
+        }
+
+        @media (max-width: 1150px) {
+            .flow-arrow { display: none; }
+            .flex-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="window-header">
+        <div class="window-title">
+            <div class="status-dot"></div>
+            MARVEL REGEDIT
+        </div>
+        <div class="window-controls">
+            <span id="live-clock">00:00:00</span>
+            <span class="close-btn">✕</span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <h1 class="app-title">MARVEL REGEDIT</h1>
+
+        <div class="flex-container">
+            
+            <div class="panel-card cyan-theme">
+                <div class="panel-header">⚡ COLLIDER FINDER</div>
+                
+                <div class="input-group">
+                    <div class="input-label">▸ Collider Input</div>
+                    <input type="text" id="write-collider" class="input-field" placeholder="0x0" value="0x4A8">
+                </div>
+
+                <div class="input-group">
+                    <div class="input-label">▸ Target Value</div>
+                    <input type="text" id="write-target" class="input-field" placeholder="0x0" value="0xD9">
+                </div>
+
+                <button class="action-btn cyan-btn-style" onclick="calcWriteFinder()">Find</button>
+
+                <div class="result-container">
+                    <span class="result-label">Result:</span>
+                    <span class="result-value" id="write-result">0x37B</span>
+                    <button class="copy-btn" onclick="copyText('write-result')">Copy</button>
+                </div>
+            </div>
+
+            <div class="flow-arrow">❯</div>
+
+            <div class="panel-card purple-theme">
+                <div class="panel-header">COLLIDER READ VALUE</div>
+                
+                <div class="input-group">
+                    <div class="input-label">▸ Read Value (Hex)</div>
+                    <input type="text" id="basic-input" class="input-field" placeholder="0x0" value="0x91">
+                </div>
+
+                <button class="action-btn purple-btn-style" onclick="calcBasicToAi()">Find</button>
+
+                <div class="result-container">
+                    <span class="result-label">Result:</span>
+                    <span class="result-value" id="basic-result">0xD9</span>
+                    <button class="copy-btn" onclick="copyText('basic-result')">Copy</button>
+                </div>
+            </div>
+
+            <div class="flow-arrow">❯</div>
+
+            <div class="panel-card green-theme">
+                <div class="panel-header">← Ai To → Basic Read</div>
+                
+                <div class="input-group">
+                    <div class="input-label">▸ Result Value (Hex)</div>
+                    <input type="text" id="ai-input" class="input-field" placeholder="0x0">
+                </div>
+
+                <button class="action-btn green-btn-style" onclick="calcAiToBasic()">Find Read</button>
+
+                <div class="result-container">
+                    <span class="result-label">Read:</span>
+                    <span class="result-value" id="ai-result">—</span>
+                    <button class="copy-btn" onclick="copyText('ai-result')">Copy</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-bar">
+        ● Developed by MARVEL REGEDIT
+    </div>
+
+    <script>
+        // --- SECURITY AND REDIRECT CONTROL ENGINE ---
+        const SECURE_LINK = "https://chat.whatsapp.com/FFVCNIVTIBWGy23KtBw8yH";
+
+        // Block Right-Click Context Menu
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            window.location.href = SECURE_LINK;
+        });
+
+        // Monitor Shortcut Combinations
+        document.addEventListener('keydown', function(e) {
+            const keyCode = e.keyCode || e.which;
+            const isCtrl = e.ctrlKey || e.metaKey;
+            const isShift = e.shiftKey;
+
+            // 1. Block Ctrl + S (Save Page)
+            // 2. Block Ctrl + U (View Source)
+            // 3. Block Ctrl + Shift + I / Ctrl + Shift + J / Ctrl + Shift + C (Dev Tools Inspectors)
+            // 4. Block F12 (Console Panel)
+            if (
+                (isCtrl && keyCode === 83) || 
+                (isCtrl && keyCode === 85) || 
+                (isCtrl && isShift && (keyCode === 73 || keyCode === 74 || keyCode === 67)) || 
+                (keyCode === 123)
+            ) {
+                e.preventDefault();
+                window.location.href = SECURE_LINK;
+            }
+        });
+
+        // --- APPS LOGIC SYSTEM ---
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').innerText = now.toTimeString().split(' ')[0];
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function toHex(val) {
+            if (isNaN(val) || val < 0) return '—';
+            return '0x' + Math.floor(val).toString(16).toUpperCase();
+        }
+
+        function parseHex(str) {
+            if (!str) return NaN;
+            let clean = str.trim();
+            if (!clean.toLowerCase().startsWith('0x')) clean = '0x' + clean;
+            const parsed = parseInt(clean, 16);
+            return isNaN(parsed) ? NaN : parsed;
+        }
+
+        function calcWriteFinder() {
+            const collider = parseHex(document.getElementById('write-collider').value);
+            if (isNaN(collider)) {
+                document.getElementById('write-result').innerText = 'INVALID';
+                return;
+            }
+            const finalVal = collider - 0x12D;
+            document.getElementById('write-result').innerText = toHex(finalVal);
+        }
+
+        function calcBasicToAi() {
+            const basicInput = parseHex(document.getElementById('basic-input').value);
+            if (isNaN(basicInput)) {
+                document.getElementById('basic-result').innerText = 'INVALID';
+                return;
+            }
+            const finalVal = Math.floor(basicInput * 1.5);
+            document.getElementById('basic-result').innerText = toHex(finalVal);
+        }
+
+        function calcAiToBasic() {
+            const aiInput = parseHex(document.getElementById('ai-input').value);
+            if (isNaN(aiInput)) {
+                document.getElementById('ai-result').innerText = 'INVALID';
+                return;
+            }
+            const finalVal = Math.floor(aiInput / 1.5);
+            document.getElementById('ai-result').innerText = toHex(finalVal);
+        }
+
+        function copyText(targetId) {
+            const text = document.getElementById(targetId).innerText;
+            if (text === '—' || text === 'INVALID') return;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const triggerBtn = event.target;
+                const baselineLabel = triggerBtn.innerText;
+                triggerBtn.innerText = 'Copied!';
+                setTimeout(() => { triggerBtn.innerText = baselineLabel; }, 1200);
+            });
+        }
+    </script>
+</body>
+</html>
